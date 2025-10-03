@@ -1,32 +1,39 @@
+"use client";
+
 import Link from "next/link";
-import React from "react";
+import { usePathname } from "next/navigation";
+
+const NAV_ITEMS = [
+  { label: "Home", href: "/" },
+  { label: "About", href: "/About" },
+  { label: "Services", href: "/Services" },
+  { label: "Blog", href: "/Blog" },
+  { label: "Contact", href: "/Contact" },
+];
 
 const Navbar = () => {
-  const navLink = (
-    <>
-      <li>
-        <Link href="/">Home</Link>
+  const pathname = usePathname();
+
+  const navLink = NAV_ITEMS.map((item) => {
+    const isActive = pathname === item.href;
+    return (
+      <li key={item.href}>
+        <Link
+          href={item.href}
+          className={isActive ? "font-semibold text-primary bg-primary/10" : ""}
+        >
+          {item.label}
+        </Link>
       </li>
-      <li>
-        <Link href="/About">About</Link>
-      </li>
-      <li>
-        <Link href="/Services">Services</Link>
-      </li>
-      <li>
-        <Link href="/Blog">Blog</Link>
-      </li>
-      <li>
-        <Link href="/Contact">Contact</Link>
-      </li>
-    </>
-  );
+    );
+  });
+
   return (
-    <div>
-      <div className="navbar bg-base-100">
+    <div className="border-b border-base-200 bg-base-100 sticky top-0 z-20">
+      <div className="navbar max-w-6xl mx-auto">
         <div className="navbar-start">
           <div className="dropdown">
-            <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden">
+            <div tabIndex={0} role="button" className="btn btn-ghost lg:hidden" aria-label="Toggle Menu">
               <svg
                 xmlns="http://www.w3.org/2000/svg"
                 className="h-5 w-5"
@@ -49,13 +56,17 @@ const Navbar = () => {
               {navLink}
             </ul>
           </div>
-          <a className="btn btn-ghost text-xl">First Next Project</a>
+          <Link href="/" className="btn btn-ghost text-xl font-bold">
+            First Next Project
+          </Link>
         </div>
         <div className="navbar-center hidden lg:flex">
-          <ul className="menu menu-horizontal px-1">{navLink}</ul>
+          <ul className="menu menu-horizontal px-1 gap-1">{navLink}</ul>
         </div>
         <div className="navbar-end">
-          <a className="btn">Button</a>
+          <Link href="/Contact" className="btn btn-primary btn-sm">
+            Get Started
+          </Link>
         </div>
       </div>
     </div>
