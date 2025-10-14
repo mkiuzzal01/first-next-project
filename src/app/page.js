@@ -21,6 +21,27 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <section className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="card bg-base-100 border border-base-200 shadow-sm">
+          <div className="card-body">
+            <h2 className="card-title text-lg">App Router Architecture</h2>
+            <p className="text-sm text-base-content/75">Organized route segments with shared persistent layouts and fast client transitions.</p>
+          </div>
+        </div>
+        <div className="card bg-base-100 border border-base-200 shadow-sm">
+          <div className="card-body">
+            <h2 className="card-title text-lg">DaisyUI Components</h2>
+            <p className="text-sm text-base-content/75">Consistent design tokens, cards, forms, and responsive navigation utilities.</p>
+          </div>
+        </div>
+        <div className="card bg-base-100 border border-base-200 shadow-sm">
+          <div className="card-body">
+            <h2 className="card-title text-lg">Ready for Production</h2>
+            <p className="text-sm text-base-content/75">Font optimization with next/font and clean SEO metadata defaults across routes.</p>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }
