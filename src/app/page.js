@@ -42,6 +42,24 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <section className="stats stats-vertical lg:stats-horizontal shadow w-full border border-base-200">
+        <div className="stat">
+          <div className="stat-title">Routes Configured</div>
+          <div className="stat-value text-primary">5 Pages</div>
+          <div className="stat-desc">Home, About, Services, Blog, Contact</div>
+        </div>
+        <div className="stat">
+          <div className="stat-title">UI Framework</div>
+          <div className="stat-value">DaisyUI</div>
+          <div className="stat-desc">Tailwind CSS utility styling</div>
+        </div>
+        <div className="stat">
+          <div className="stat-title">Deployment Target</div>
+          <div className="stat-value">Vercel</div>
+          <div className="stat-desc">Edge-ready Next.js 14 runtime</div>
+        </div>
+      </section>
     </div>
   );
 }
