@@ -12,6 +12,25 @@ const About = () => {
           and accessible UI design with Next.js App Router and DaisyUI.
         </p>
       </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="card bg-base-200">
+          <div className="card-body">
+            <h2 className="card-title">Component Modularity</h2>
+            <p className="text-sm text-base-content/80">
+              Shared layout navigation and footer live cleanly under src/components/Layout for consistent cross-page behavior.
+            </p>
+          </div>
+        </div>
+        <div className="card bg-base-200">
+          <div className="card-body">
+            <h2 className="card-title">Responsive Craftsmanship</h2>
+            <p className="text-sm text-base-content/80">
+              Every view adapts fluidly between mobile hamburger menus and multi-column desktop grids.
+            </p>
+          </div>
+        </div>
+      </div>
     </div>
   );
 };
