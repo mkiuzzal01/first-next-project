@@ -32,6 +32,28 @@ const ServicesPage = () => {
         <h1 className="text-3xl font-bold">Our Services</h1>
         <p className="text-base-content/75">Structured engineering capabilities for modern web applications.</p>
       </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {SERVICES.map((service) => (
+          <div key={service.title} className="card bg-base-100 border border-base-200 shadow-sm">
+            <div className="card-body">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="card-title text-lg">{service.title}</h2>
+                <span className="badge badge-secondary badge-sm">{service.badge}</span>
+              </div>
+              <p className="text-sm text-base-content/75">{service.description}</p>
+              <ul className="mt-2 space-y-1 text-xs text-base-content/70 list-disc list-inside">
+                {service.deliverables.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <div className="card-actions justify-end mt-4">
+                <Link href="/Contact" className="btn btn-outline btn-sm">Request Info</Link>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 };
