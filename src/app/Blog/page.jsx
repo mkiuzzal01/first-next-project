@@ -35,7 +35,21 @@ const BlogPage = () => {
 
   return (
     <div className="space-y-6">
-      <h1 className="text-3xl font-bold">Engineering Blog</h1>
+      <div className="flex flex-wrap items-center justify-between gap-4">
+        <h1 className="text-3xl font-bold">Engineering Blog</h1>
+        <div className="join">
+          {categories.map((cat) => (
+            <button
+              key={cat}
+              type="button"
+              onClick={() => setSelectedCategory(cat)}
+              className={`btn btn-sm join-item ${selectedCategory === cat ? "btn-primary" : "btn-ghost border border-base-300"}`}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+      </div>
     </div>
   );
 };
