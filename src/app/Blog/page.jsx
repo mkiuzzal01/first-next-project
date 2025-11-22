@@ -50,6 +50,21 @@ const BlogPage = () => {
           ))}
         </div>
       </div>
+
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {visiblePosts.map((post) => (
+          <article key={post.id} className="card bg-base-100 border border-base-200 shadow-sm">
+            <div className="card-body">
+              <div className="flex items-center justify-between text-xs text-base-content/60">
+                <span className="badge badge-outline badge-xs">{post.category}</span>
+                <span>{post.date}</span>
+              </div>
+              <h2 className="card-title text-lg mt-1">{post.title}</h2>
+              <p className="text-sm text-base-content/75">{post.summary}</p>
+            </div>
+          </article>
+        ))}
+      </div>
     </div>
   );
 };
